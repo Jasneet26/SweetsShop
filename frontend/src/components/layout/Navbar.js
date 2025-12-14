@@ -22,7 +22,7 @@ const Navbar = () => {
         {/* Logo */}
         <Link to="/" className="navbar-logo">
           <span className="logo-icon">🍬</span>
-          <span className="logo-text">ApniMithai</span>
+          <span className="logo-text">SweetsShop</span>
         </Link>
 
         {/* Navigation Links */}

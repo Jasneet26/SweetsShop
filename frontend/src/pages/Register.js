@@ -77,7 +77,7 @@ const Register = () => {
       const { confirmPassword, ...registerData } = formData;
       const response = await register(registerData);
       if (response.success) {
-        toast.success('Registration successful! Welcome to ApniMithai!');
+        toast.success('Registration successful! Welcome to SweetsShop!');
         navigate('/dashboard', { replace: true });
       } else {
         toast.error(response.message || 'Registration failed');
@@ -97,7 +97,7 @@ const Register = () => {
         <div className="auth-branding">
           <div className="branding-content">
             <span className="branding-icon">🍬</span>
-            <h1>ApniMithai</h1>
+            <h1>SweetsShop</h1>
             <p>Join us and discover amazing sweets</p>
           </div>
         </div>

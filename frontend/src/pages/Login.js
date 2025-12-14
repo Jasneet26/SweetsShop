@@ -76,7 +76,7 @@ const Login = () => {
         <div className="auth-branding">
           <div className="branding-content">
             <span className="branding-icon">🍬</span>
-            <h1>ApniMithai</h1>
+            <h1>SweetsShop</h1>
             <p>Your one-stop destination for delicious treats</p>
           </div>
         </div>

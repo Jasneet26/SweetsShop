@@ -110,7 +110,7 @@ const HelpSupport = () => {
             <span className="contact-icon">✉️</span>
             <h3>Email Us</h3>
             <p>Get response within 24 hours</p>
-            <a href="mailto:support@apnimithai.com" className="contact-link">support@apnimithai.com</a>
+            <a href="mailto:support@sweetsshop.com" className="contact-link">support@sweetsshop.com</a>
           </div>
           <div className="quick-contact-card">
             <span className="contact-icon">💬</span>
@@ -121,7 +121,7 @@ const HelpSupport = () => {
           <div className="quick-contact-card">
             <span className="contact-icon">📍</span>
             <h3>Visit Us</h3>
-            <p>ApniMithai HQ</p>
+            <p>SweetsShop HQ</p>
             <span className="contact-link">Mumbai, Maharashtra</span>
           </div>
         </div>

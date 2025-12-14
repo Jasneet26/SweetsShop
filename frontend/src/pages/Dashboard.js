@@ -108,7 +108,7 @@ const Dashboard = () => {
       <div className="container">
         {/* Header */}
         <div className="dashboard-header">
-          <h1>🍬 ApniMithai</h1>
+          <h1>🍬 SweetsShop</h1>
           <p>Discover our delicious collection of sweets and treats</p>
         </div>
 
