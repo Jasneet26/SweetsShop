@@ -2,7 +2,7 @@
 services:
   # Backend - Spring Boot
   - type: web
-    name: apnimithai-backend
+    name: sweetsshop-backend
     runtime: java
     plan: free
     buildCommand: cd backend && ./mvnw clean package -DskipTests
@@ -15,13 +15,13 @@ services:
       - key: FRONTEND_URL
         fromService:
           type: web
-          name: apnimithai-frontend
+          name: sweetsshop-frontend
           property: host
     healthCheckPath: /api/auth/test
 
   # Frontend - React Static Site
   - type: web
-    name: apnimithai-frontend
+    name: sweetsshop-frontend
     runtime: static
     plan: free
     buildCommand: cd frontend && npm install && npm run build
@@ -30,7 +30,7 @@ services:
       - key: REACT_APP_API_URL
         fromService:
           type: web
-          name: apnimithai-backend
+          name: sweetsshop-backend
           property: hostURL
     routes:
       - type: rewrite
