@@ -1,0 +1,38 @@
+# Render Blueprint - Deploy both frontend and backend
+services:
+  # Backend - Spring Boot
+  - type: web
+    name: apnimithai-backend
+    runtime: java
+    plan: free
+    buildCommand: cd backend && ./mvnw clean package -DskipTests
+    startCommand: cd backend && java -Dspring.profiles.active=prod -jar target/*.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: apnimithai-frontend
+          property: host
+    healthCheckPath: /api/auth/test
+
+  # Frontend - React Static Site
+  - type: web
+    name: apnimithai-frontend
+    runtime: static
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/build
+    envVars:
+      - key: REACT_APP_API_URL
+        fromService:
+          type: web
+          name: apnimithai-backend
+          property: hostURL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -1,0 +1,197 @@
+.sweet-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  position: relative;
+}
+
+.sweet-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #ec4899 0%, #8b5cf6 25%, #3b82f6 50%, #10b981 75%, #f59e0b 100%);
+  opacity: 0;
+  transition: var(--transition);
+  z-index: 10;
+}
+
+.sweet-card:nth-child(6n+1)::before { background: var(--rose-gradient); }
+.sweet-card:nth-child(6n+2)::before { background: var(--purple-gradient); }
+.sweet-card:nth-child(6n+3)::before { background: var(--blue-gradient); }
+.sweet-card:nth-child(6n+4)::before { background: var(--teal-gradient); }
+.sweet-card:nth-child(6n+5)::before { background: var(--amber-gradient); }
+.sweet-card:nth-child(6n)::before { background: var(--indigo-gradient); }
+
+.sweet-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: var(--shadow-lg), 0 0 50px rgba(139, 92, 246, 0.2);
+}
+
+.sweet-card:hover::before {
+  opacity: 1;
+}
+
+.sweet-card-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.sweet-card-image::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, transparent 100%);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.sweet-card:hover .sweet-card-image::after {
+  opacity: 1;
+}
+
+.sweet-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sweet-card:hover .sweet-card-image img {
+  transform: scale(1.15);
+}
+
+.sweet-card-category {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--primary-gradient);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+  text-transform: uppercase;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.out-of-stock-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.sweet-card-content {
+  padding: 24px;
+}
+
+.sweet-card-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.sweet-card-description {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sweet-card-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(139, 92, 246, 0.15);
+}
+
+.sweet-card-price {
+  font-size: 30px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sweet-card-stock {
+  font-size: 13px;
+  color: var(--success-color);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sweet-card-stock::before {
+  content: '●';
+  font-size: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.sweet-card-stock.low {
+  color: var(--warning-color);
+}
+
+.sweet-card-stock.out {
+  color: var(--error-color);
+}
+
+.sweet-card-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.sweet-card-actions .btn {
+  flex: 1;
+  border-radius: 50px;
+}
+
+.btn-sm {
+  padding: 10px 20px;
+  font-size: 13px;
+}
+
+.btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
